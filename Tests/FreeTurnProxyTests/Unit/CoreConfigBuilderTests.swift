@@ -11,13 +11,13 @@ final class CoreConfigBuilderTests: XCTestCase {
 
     func test_build_usesSavedConfigClientId_whenNonEmpty() {
         let c = base { $0.clientId = "abc123" }
-        let cc = CoreConfigBuilder.build(config: c, links: ["https://vk.com/call/join/x"])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.clientId, "abc123")
     }
 
     func test_build_fallsBackToDeviceClientId_whenEmpty() {
         let c = base()
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.clientId, ClientIdentity.current)
         XCTAssertFalse(cc.clientId.isEmpty)
     }
@@ -28,7 +28,7 @@ final class CoreConfigBuilderTests: XCTestCase {
             $0.obfKey = "deadbeef"
             $0.obfTimingMs = 42
         }
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.obf.profile, "rtpopus3")
         XCTAssertEqual(cc.obf.key, "deadbeef")
         XCTAssertEqual(cc.obf.timingMs, 42)
@@ -36,7 +36,7 @@ final class CoreConfigBuilderTests: XCTestCase {
 
     func test_build_zeroThreadsAndStreamsPerCred_keepCoreDefaults() {
         let c = base()
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.turn.n, 10)
         XCTAssertEqual(cc.vk.streamsPerCred, 10)
     }
@@ -46,20 +46,20 @@ final class CoreConfigBuilderTests: XCTestCase {
             $0.threads = 20
             $0.streamsPerCred = 5
         }
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.turn.n, 20)
         XCTAssertEqual(cc.vk.streamsPerCred, 5)
     }
 
     func test_build_dns_commaSeparatedList_splitsAndTrims() {
         let c = base { $0.dns = "8.8.8.8, 1.1.1.1 ,9.9.9.9" }
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.dns.servers, ["8.8.8.8", "1.1.1.1", "9.9.9.9"])
     }
 
     func test_build_emptyDns_leavesServersEmpty() {
         let c = base()
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertTrue(cc.dns.servers.isEmpty)
     }
 
@@ -68,26 +68,21 @@ final class CoreConfigBuilderTests: XCTestCase {
             $0.turnHost = "turn.example.com"
             $0.turnPort = "56000"
         }
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertEqual(cc.turn.host, "turn.example.com")
         XCTAssertEqual(cc.turn.port, "56000")
     }
 
-    func test_build_relayViaTeamsGuest_withoutVKLinks() {
-        let c = base()
-        let links = ["https://vk.com/call/join/a", "https://vk.com/call/join/b"]
-        let cc = CoreConfigBuilder.build(config: c, links: links)
+    func test_build_relayViaTeamsGuest() {
+        let cc = CoreConfigBuilder.build(config: base())
         XCTAssertEqual(cc.provider, "vkteams")
         XCTAssertEqual(cc.vk.links, [])
+        XCTAssertFalse(cc.vk.manualCaptcha)
     }
 
-    func test_build_debugAndManualCaptcha_passedThrough() {
-        let c = base {
-            $0.debug = true
-            $0.manualCaptcha = true
-        }
-        let cc = CoreConfigBuilder.build(config: c, links: [])
+    func test_build_debug_passedThrough() {
+        let c = base { $0.debug = true }
+        let cc = CoreConfigBuilder.build(config: c)
         XCTAssertTrue(cc.log.debug)
-        XCTAssertTrue(cc.vk.manualCaptcha)
     }
 }

@@ -1,11 +1,11 @@
 import Foundation
 
-// Единственная точка сборки CoreConfig из SavedConfig + список VK-ссылок.
+// Единственная точка сборки CoreConfig из SavedConfig.
 // Через неё идут и TunnelController.connect(), и ProxyManager.startMobile/
 // restartMobile — чтобы правила заполнения (какие поля дефолтные, чем
 // заменяется пустой clientId) не разъезжались между вызывающими.
 enum CoreConfigBuilder {
-    static func build(config c: SavedConfig, links: [String]) -> CoreConfig {
+    static func build(config c: SavedConfig) -> CoreConfig {
         var cc = CoreConfig(
             peer: c.peer,
             clientId: c.clientId.isEmpty ? ClientIdentity.current : c.clientId
@@ -19,9 +19,7 @@ enum CoreConfigBuilder {
         if !c.listen.isEmpty { cc.proxy.listen = c.listen }
 
         // VK закрыл анонимный вход в звонки: Relay берёт TURN у гостя VK Teams.
-        // Ссылки VK ему не нужны - в звонок VK гость Teams не войдёт.
         cc.provider = "vkteams"
-        cc.vk.manualCaptcha = c.manualCaptcha
         if c.streamsPerCred > 0 { cc.vk.streamsPerCred = c.streamsPerCred }
 
         cc.obf.profile = c.obfProfile
