@@ -1,6 +1,6 @@
 import Foundation
 
-// Codable-зеркало internal/config.ClientJSON@v3.1.0 (mobile/api.go: ParseClientJSON,
+// Codable-зеркало internal/config.ClientJSON@v4.3.0 (mobile/api.go: ParseClientJSON,
 // mobile.go: startLocked). Декодер ядра стоит на DisallowUnknownFields() — лишнее
 // или переименованное поле здесь валит старт туннеля в рантайме, а не на сборке
 // (см. CoreConfigTests: схема сверяется полем в полe с internal/config/json.go).
@@ -11,7 +11,7 @@ struct CoreConfig: Codable, Equatable {
     var peer: String
     var clientId: String
     var subUrl: String = ""
-    var provider: String = "vk"
+    var provider: String = "vkteams"
     var routes: Bool = false
 
     var turn = Turn()

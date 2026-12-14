@@ -10,7 +10,7 @@ protocol MobileAPI {
     func restart(configJSON: String) throws
     func stop()
     // Мягкий реконнект без пересоздания сессии: форсирует пересоздание
-    // TURN-аллокаций (mobile/api.go@v3.1.0, Wake() → internal/session
+    // TURN-аллокаций (mobile/api.go@v4.3.0, Wake() → internal/session
     // Session.Wake()). Внутри уже гардировано от прерывания капчи/коннекта —
     // вызывать можно в любой момент, no-op без активной сессии.
     func wake()

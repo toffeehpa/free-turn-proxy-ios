@@ -33,9 +33,6 @@ enum TunnelController {
         let proxy = ProxyManager.shared
         guard !proxy.isRunning else { return }
         guard let c = ConfigStore.shared.selected else { throw TunnelError.noSelectedConfig }
-        let links = links
-        guard !links.isEmpty else { throw TunnelError.noLink }
-
         proxy.loadConfig(FreeTurnConfig(config: c, links: links), fileName: c.name)
         do {
             try proxy.start()

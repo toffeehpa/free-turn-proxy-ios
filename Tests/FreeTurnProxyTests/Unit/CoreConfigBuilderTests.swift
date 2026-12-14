@@ -73,11 +73,12 @@ final class CoreConfigBuilderTests: XCTestCase {
         XCTAssertEqual(cc.turn.port, "56000")
     }
 
-    func test_build_links_passedThrough() {
+    func test_build_relayViaTeamsGuest_withoutVKLinks() {
         let c = base()
         let links = ["https://vk.com/call/join/a", "https://vk.com/call/join/b"]
         let cc = CoreConfigBuilder.build(config: c, links: links)
-        XCTAssertEqual(cc.vk.links, links)
+        XCTAssertEqual(cc.provider, "vkteams")
+        XCTAssertEqual(cc.vk.links, [])
     }
 
     func test_build_debugAndManualCaptcha_passedThrough() {
