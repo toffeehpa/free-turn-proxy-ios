@@ -18,7 +18,9 @@ enum CoreConfigBuilder {
 
         if !c.listen.isEmpty { cc.proxy.listen = c.listen }
 
-        cc.vk.links = links
+        // VK закрыл анонимный вход в звонки: Relay берёт TURN у гостя VK Teams.
+        // Ссылки VK ему не нужны - в звонок VK гость Teams не войдёт.
+        cc.provider = "vkteams"
         cc.vk.manualCaptcha = c.manualCaptcha
         if c.streamsPerCred > 0 { cc.vk.streamsPerCred = c.streamsPerCred }
 

@@ -36,7 +36,7 @@ final class TunnelViewModel: ObservableObject {
 
     var canConnect: Bool {
         guard let c = store.selected else { return false }
-        return !links.isEmpty && Validators.endpoint(c.peer)
+        return Validators.endpoint(c.peer)
     }
 
     // MARK: – VK

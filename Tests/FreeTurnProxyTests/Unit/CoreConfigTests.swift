@@ -1,7 +1,7 @@
 import XCTest
 @testable import FreeTurnProxy
 
-// Ядро v3.1.0 декодирует ClientJSON с DisallowUnknownFields() (internal/config/json.go):
+// Ядро v4.3.0 декодирует ClientJSON с DisallowUnknownFields() (internal/config/json.go):
 // лишнее или переименованное поле здесь ломает старт туннеля в рантайме, а не на
 // сборке. Этот тест сверяет набор ключей нашего энкодера с полями схемы ядра —
 // если кто-то переименует/добавит поле в CoreConfig не туда, тест упадёт раньше

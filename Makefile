@@ -2,8 +2,8 @@
 # GO_REF фиксирует тег библиотеки — меняй осознанно при обновлении.
 # Переопределяемо для локальной разработки:
 #   make framework GO_REPO=/path/to/free-turn-proxy GO_REF=main
-GO_REPO ?= https://github.com/samosvalishe/free-turn-proxy
-GO_REF  ?= v3.1.0
+GO_REPO ?= https://github.com/toffeehpa/free-turn-proxy
+GO_REF  ?= v4.3.0
 SRC_DIR := .framework-src
 
 # Прямые зависимости нашей половины (golib/go.mod) в виде module@version —
