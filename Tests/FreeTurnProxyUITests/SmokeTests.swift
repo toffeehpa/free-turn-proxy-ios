@@ -28,11 +28,6 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(bar.buttons["Помощь"].exists)
     }
 
-    // MARK: – Туннель: VK-ссылка
-
-    // Логика валидации vkLink покрыта юнит-тестами ValidatorsTests.test_vkLink_*.
-    // UI-смоук на сам TextField нестабилен из-за keyboard dismiss в XCUITest.
-
     // MARK: – Туннель: без конфигурации
 
     func test_noConfig_connectButtonAbsent() {

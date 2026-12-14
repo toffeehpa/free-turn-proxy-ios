@@ -1,7 +1,6 @@
 import Foundation
 
-// Сохранённая конфигурация TURN-сервера. VK-ссылки не храним здесь — они
-// общие для всех конфигураций и берутся из ManualLinks (вкладка «Туннель»).
+// Сохранённая конфигурация TURN-сервера.
 // Пустые dns/listen/turnHost/... означают дефолт ядра.
 struct SavedConfig: Identifiable, Codable, Equatable {
     var id = UUID()
@@ -11,8 +10,6 @@ struct SavedConfig: Identifiable, Codable, Equatable {
     var dns: String = ""
     var listen: String = ""
     var transport: String = "udp"
-    // Всегда решать VK captcha вручную (через WebView), минуя авто-решатель.
-    var manualCaptcha: Bool = false
 
     var obfProfile: String = "none"        // none | rtpopus | rtpopus2 | rtpopus3
     var obfTimingMs: Int = 0               // -obf-timing
@@ -37,7 +34,7 @@ struct SavedConfig: Identifiable, Codable, Equatable {
     var splitTunnel = SplitTunnelConfig()
 
     init(id: UUID = UUID(), name: String, peer: String, obfKey: String = "", dns: String = "",
-         listen: String = "", transport: String = "udp", manualCaptcha: Bool = false,
+         listen: String = "", transport: String = "udp",
          obfProfile: String? = nil, obfTimingMs: Int = 0,
          threads: Int = 0, streamsPerCred: Int = 0, dnsMode: String = "auto", turnHost: String = "",
          turnPort: String = "", debug: Bool = false, clientId: String = "",
@@ -49,7 +46,6 @@ struct SavedConfig: Identifiable, Codable, Equatable {
         self.dns = dns
         self.listen = listen
         self.transport = transport
-        self.manualCaptcha = manualCaptcha
         // Если профиль не задан явно, повторяем поведение старого v1.8.0-биндинга:
         // непустой ключ подразумевал rtpopus.
         self.obfProfile = obfProfile ?? (obfKey.isEmpty ? "none" : "rtpopus")
@@ -66,7 +62,7 @@ struct SavedConfig: Identifiable, Codable, Equatable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, name, peer, obfKey, dns, listen, transport, manualCaptcha,
+        case id, name, peer, obfKey, dns, listen, transport,
              obfProfile, obfTimingMs, threads, streamsPerCred,
              dnsMode, turnHost, turnPort, debug, clientId, useLocalTunnel, splitTunnel
     }
@@ -84,7 +80,6 @@ struct SavedConfig: Identifiable, Codable, Equatable {
         dns = try c.decodeIfPresent(String.self, forKey: .dns) ?? ""
         listen = try c.decodeIfPresent(String.self, forKey: .listen) ?? ""
         transport = try c.decodeIfPresent(String.self, forKey: .transport) ?? "udp"
-        manualCaptcha = try c.decodeIfPresent(Bool.self, forKey: .manualCaptcha) ?? false
         if let profile = try c.decodeIfPresent(String.self, forKey: .obfProfile) {
             obfProfile = profile
         } else {

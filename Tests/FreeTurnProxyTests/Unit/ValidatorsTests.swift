@@ -121,30 +121,6 @@ final class ValidatorsTests: XCTestCase {
         XCTAssertFalse(Validators.hexKey("dead", length: 5))
     }
 
-    // MARK: – vkLink
-
-    func test_vkLink_acceptsVKDomains() {
-        XCTAssertTrue(Validators.vkLink("https://vk.com/call/join/abc"))
-        XCTAssertTrue(Validators.vkLink("https://vk.ru/call/join/abc"))
-        XCTAssertTrue(Validators.vkLink("https://m.vk.com/whatever"))
-        XCTAssertTrue(Validators.vkLink("https://api.vk.ru/anything"))
-    }
-
-    func test_vkLink_rejectsHTTP() {
-        XCTAssertFalse(Validators.vkLink("http://vk.com/call/join/abc"))
-    }
-
-    func test_vkLink_rejectsForeignDomains() {
-        XCTAssertFalse(Validators.vkLink("https://vk.evil.com/x"))
-        XCTAssertFalse(Validators.vkLink("https://notvk.com/x"))
-        XCTAssertFalse(Validators.vkLink("https://example.com/x"))
-    }
-
-    func test_vkLink_rejectsJunk() {
-        XCTAssertFalse(Validators.vkLink(""))
-        XCTAssertFalse(Validators.vkLink("vk.com/call/join/abc"))
-    }
-
     // MARK: – obfProfile
 
     func test_obfProfile_acceptsKnownProfiles() {

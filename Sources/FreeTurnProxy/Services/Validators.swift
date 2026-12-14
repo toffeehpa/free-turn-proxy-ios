@@ -47,14 +47,6 @@ enum Validators {
         return s.range(of: "^[0-9a-fA-F]+$", options: .regularExpression) != nil
     }
 
-    static func vkLink(_ s: String) -> Bool {
-        guard let url = URL(string: s),
-              url.scheme == "https",
-              let host = url.host?.lowercased() else { return false }
-        return host == "vk.com" || host == "vk.ru"
-            || host.hasSuffix(".vk.com") || host.hasSuffix(".vk.ru")
-    }
-
     static func obfProfile(_ s: String) -> Bool {
         ["none", "rtpopus", "rtpopus2", "rtpopus3"].contains(s)
     }

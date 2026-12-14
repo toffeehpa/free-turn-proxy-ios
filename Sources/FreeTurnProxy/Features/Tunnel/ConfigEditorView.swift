@@ -26,7 +26,6 @@ struct ConfigEditorView: View {
 
     @State private var name: String
     @State private var peer: String
-    @State private var manualCaptcha: Bool
 
     @State private var obfProfile: String
     @State private var obfKey: String
@@ -55,7 +54,6 @@ struct ConfigEditorView: View {
         self.clientId = initial?.clientId ?? ""
         _name = State(initialValue: initial?.name ?? "")
         _peer = State(initialValue: initial?.peer ?? "")
-        _manualCaptcha = State(initialValue: initial?.manualCaptcha ?? false)
 
         _obfProfile = State(initialValue: initial?.obfProfile ?? "none")
         _obfKey = State(initialValue: initial?.obfKey ?? "")
@@ -138,7 +136,6 @@ struct ConfigEditorView: View {
     // embedded-режиме: одно .onChange вместо одного на каждое поле.
     private struct Snapshot: Equatable {
         var name, peer: String
-        var manualCaptcha: Bool
         var obfProfile, obfKey, obfTimingMsText: String
         var transport: String
         var threadsText, streamsPerCredText: String
@@ -148,7 +145,7 @@ struct ConfigEditorView: View {
     }
 
     private var snapshot: Snapshot {
-        Snapshot(name: name, peer: peer, manualCaptcha: manualCaptcha,
+        Snapshot(name: name, peer: peer,
                  obfProfile: obfProfile, obfKey: obfKey, obfTimingMsText: obfTimingMsText,
                  transport: transport,
                  threadsText: threadsText, streamsPerCredText: streamsPerCredText,
@@ -197,14 +194,6 @@ struct ConfigEditorView: View {
                 }
                 .pickerStyle(.segmented)
             }
-
-            Toggle(isOn: $manualCaptcha) {
-                Label("Решать капчу вручную", systemImage: "checkmark.shield")
-                    .font(.caption.bold())
-                    .foregroundStyle(.secondary)
-            }
-            .tint(.green)
-            .padding(.trailing, 2)
         }
     }
 
@@ -354,7 +343,7 @@ struct ConfigEditorView: View {
         return SavedConfig(
             name: trimName, peer: trimPeer, obfKey: trimObfKey,
             dns: trimDns, listen: trimListen,
-            transport: transport, manualCaptcha: manualCaptcha,
+            transport: transport,
             obfProfile: obfProfile, obfTimingMs: Int(obfTimingMsText) ?? 0,
             threads: Int(threadsText) ?? 0, streamsPerCred: Int(streamsPerCredText) ?? 0,
             dnsMode: dnsMode, turnHost: turnHostPort?.host ?? "", turnPort: turnHostPort?.port ?? "",

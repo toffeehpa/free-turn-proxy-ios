@@ -51,7 +51,6 @@ enum FreeturnLink {
         var listen: String = ""
         var dns: String = ""
         var dnss: String = ""
-        var mcap: Bool = false
         var name: String = ""
         var wg: String?
 
@@ -63,7 +62,7 @@ enum FreeturnLink {
         init(v: Int, provider: String, peer: String, transport: String = "", mode: String = "",
              bond: Bool = false, obf: String = "", key: String = "", n: Int = 0, spc: Int = 0,
              cid: String = "", listen: String = "", dns: String = "", dnss: String = "",
-             mcap: Bool = false, name: String = "", wg: String? = nil) {
+             name: String = "", wg: String? = nil) {
             self.v = v
             self.provider = provider
             self.peer = peer
@@ -78,7 +77,6 @@ enum FreeturnLink {
             self.listen = listen
             self.dns = dns
             self.dnss = dnss
-            self.mcap = mcap
             self.name = name
             self.wg = wg
         }
@@ -99,7 +97,6 @@ enum FreeturnLink {
             listen = try c.decodeIfPresent(String.self, forKey: .listen) ?? ""
             dns = try c.decodeIfPresent(String.self, forKey: .dns) ?? ""
             dnss = try c.decodeIfPresent(String.self, forKey: .dnss) ?? ""
-            mcap = try c.decodeIfPresent(Bool.self, forKey: .mcap) ?? false
             name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
             wg = try c.decodeIfPresent(String.self, forKey: .wg)
         }
@@ -131,7 +128,6 @@ enum FreeturnLink {
             dns: w.dnss,
             listen: w.listen,
             transport: w.transport.isEmpty ? "udp" : w.transport,
-            manualCaptcha: w.mcap,
             obfProfile: w.obf.isEmpty ? "none" : w.obf,
             threads: w.n,
             streamsPerCred: w.spc,
@@ -157,7 +153,6 @@ enum FreeturnLink {
             listen: c.listen,
             dns: c.dnsMode,
             dnss: c.dns,
-            mcap: c.manualCaptcha,
             name: name
         )
         guard let data = try? JSONEncoder().encode(w) else { return "" }

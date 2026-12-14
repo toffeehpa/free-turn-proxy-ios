@@ -1,7 +1,7 @@
 import Foundation
 
-// Единая точка управления туннелем: собирает конфиг из выбранной конфигурации
-// и сохранённой VK-ссылки, поднимает/гасит прокси и умеет дождаться состояния.
+// Единая точка управления туннелем: собирает конфиг из выбранной конфигурации,
+// поднимает/гасит прокси и умеет дождаться состояния.
 // Используется и из UI (TunnelViewModel), и из App Intents (шорткаты).
 @MainActor
 enum TunnelController {
@@ -19,19 +19,13 @@ enum TunnelController {
         }
     }
 
-    static var links: [String] {
-        ManualLinks.current
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
-    }
-
     // Поднимает туннель. Возврат сразу после успешного старта; готовность
     // ждём отдельно через waitUntilConnected.
     static func connect() throws {
         let proxy = ProxyManager.shared
         guard !proxy.isRunning else { return }
         guard let c = ConfigStore.shared.selected else { throw TunnelError.noSelectedConfig }
-        proxy.loadConfig(FreeTurnConfig(config: c, links: links), fileName: c.name)
+        proxy.loadConfig(FreeTurnConfig(config: c), fileName: c.name)
         do {
             try proxy.start()
         } catch {

@@ -8,7 +8,6 @@ struct TunnelView: View {
     @State private var pendingDelete: SavedConfig?
     @State private var showUndo = false
     @State private var showImportPicker = false
-    @State private var showLinksEditor = false
     @State private var showLinkInput = false
     @State private var linkInputText = ""
     @State private var showQRScan = false
@@ -34,7 +33,6 @@ struct TunnelView: View {
             ScrollView {
                 VStack(spacing: 24) {
                     configsSection
-                    editLinksButton
                     if let c = store.selected {
                         activeConfigSection(c)
                     }
@@ -68,11 +66,6 @@ struct TunnelView: View {
                 if let link = vm.shareLink {
                     if vm.shareLinkIsQR { FreeturnLinkShareView(link: link) }
                     else { ShareSheet(items: [link]) }
-                }
-            }
-            .sheet(isPresented: $showLinksEditor) {
-                VKLinksEditorView(initialLinks: vm.links, vm: vm) { newLinks in
-                    vm.links = newLinks
                 }
             }
             .sheet(isPresented: $showQRScan) {
@@ -283,20 +276,6 @@ struct TunnelView: View {
             Text(text).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-    }
-
-    // MARK: – VK link
-
-    private var editLinksButton: some View {
-        Button {
-            showLinksEditor = true
-        } label: {
-            Label("Редактировать VK-ссылки", systemImage: "link.badge.plus")
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.bordered)
-        .controlSize(.regular)
-        .disabled(proxy.isRunning)
     }
 
     // MARK: – Saved configs

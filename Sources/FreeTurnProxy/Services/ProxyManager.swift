@@ -334,11 +334,11 @@ final class ProxyManager: ObservableObject {
         // уже открытые сокеты он не распространяется (план, фаза 5.1).
         protector.activate()
         mobile.setProtect(protector)
-        try mobile.start(configJSON: CoreConfigBuilder.build(config: cfg.config, links: cfg.links).encodedJSON())
+        try mobile.start(configJSON: CoreConfigBuilder.build(config: cfg.config).encodedJSON())
     }
 
     private func restartMobile(_ cfg: FreeTurnConfig) throws {
-        try mobile.restart(configJSON: CoreConfigBuilder.build(config: cfg.config, links: cfg.links).encodedJSON())
+        try mobile.restart(configJSON: CoreConfigBuilder.build(config: cfg.config).encodedJSON())
     }
 
     // Вторая половина дороги (план, фаза 2): поднимается один раз за сессию,
