@@ -103,18 +103,18 @@ final class TunnelViewModelTests: XCTestCase {
         XCTAssertFalse(vm.canConnect)
     }
 
-    func test_canConnect_false_whenNoLinksGenerated() {
+    func test_canConnect_false_whenPeerInvalid() {
         let store = ConfigStore(defaults: defaults)
         let vm = vm(store: store)
-        store.add(SavedConfig(name: "test", peer: "1.2.3.4:5"))
+        store.add(SavedConfig(name: "test", peer: "1.2.3.4"))
         XCTAssertFalse(vm.canConnect)
     }
 
-    func test_canConnect_true_whenLinksPresentAndPeerValid() {
+    // Relay берёт TURN у гостя VK Teams, ссылки VK для подключения не нужны.
+    func test_canConnect_true_withoutLinks() {
         let store = ConfigStore(defaults: defaults)
         let vm = vm(store: store)
         store.add(SavedConfig(name: "test", peer: "1.2.3.4:5"))
-        vm.links = ["https://vk.com/call/join/a"]
         XCTAssertTrue(vm.canConnect)
     }
 }

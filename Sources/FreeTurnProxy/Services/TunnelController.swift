@@ -7,14 +7,12 @@ import Foundation
 enum TunnelController {
     enum TunnelError: LocalizedError {
         case noSelectedConfig
-        case noLink
         case timedOut
         case connectFailed(String)
 
         var errorDescription: String? {
             switch self {
             case .noSelectedConfig: return "Не выбран профиль"
-            case .noLink:           return "Не задана ссылка на VK-звонок"
             case .timedOut:         return "Не удалось дождаться подключения"
             case .connectFailed(let m): return m
             }
