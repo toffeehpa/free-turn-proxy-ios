@@ -27,4 +27,9 @@ final class UpdateCheckerTests: XCTestCase {
     func test_isNewer_majorBump() {
         XCTAssertTrue(UpdateChecker.isNewer("2.0.0", than: "1.99.99"))
     }
+
+    func test_isNewer_vPrefix() {
+        XCTAssertFalse(UpdateChecker.isNewer("v1.6.2", than: "1.7.0"))
+        XCTAssertTrue(UpdateChecker.isNewer("v1.8.0", than: "1.7.0"))
+    }
 }

@@ -5,7 +5,7 @@ enum UpdateChecker {
     private static var appsJSONURL: URL {
         let isTest = Bundle.main.bundleIdentifier == "com.freeturn.proxy.testing"
         let branch = isTest ? "testing" : "main"
-        return URL(string: "https://raw.githubusercontent.com/tremendous-stimulus/free-turn-proxy-ios/\(branch)/apps.json")!
+        return URL(string: "https://raw.githubusercontent.com/toffeehpa/free-turn-proxy-ios/\(branch)/apps.json")!
     }
 
     // Текущая версия приложения.
@@ -25,8 +25,8 @@ enum UpdateChecker {
 
     // Сравнение semver: возвращает true если a > b.
     static func isNewer(_ a: String, than b: String) -> Bool {
-        let av = a.split(separator: ".").compactMap { Int($0) }
-        let bv = b.split(separator: ".").compactMap { Int($0) }
+        let av = components(a)
+        let bv = components(b)
         let len = max(av.count, bv.count)
         for i in 0 ..< len {
             let ai = i < av.count ? av[i] : 0
@@ -34,5 +34,10 @@ enum UpdateChecker {
             if ai != bi { return ai > bi }
         }
         return false
+    }
+
+    // Теги бывают с префиксом: "v1.6.2".
+    private static func components(_ v: String) -> [Int] {
+        (v.hasPrefix("v") ? v.dropFirst() : Substring(v)).split(separator: ".").compactMap { Int($0) }
     }
 }
