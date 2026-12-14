@@ -7,16 +7,16 @@ struct MainTabView: View {
     @State private var tab = 0
     @AppStorage(DefaultsKeys.telemetryOnboarded) private var onboarded = false
     @State private var showRefreshBanner = false
-    @State private var availableUpdate: String?
+    @State private var availableUpdate: UpdateChecker.Update?
 
     private enum ActiveBanner {
         case refresh
-        case update(String)
+        case update(UpdateChecker.Update)
     }
 
     private var activeBannerKind: ActiveBanner? {
         if showRefreshBanner { return .refresh }
-        if let version = availableUpdate { return .update(version) }
+        if let update = availableUpdate { return .update(update) }
         return nil
     }
 
@@ -28,7 +28,10 @@ struct MainTabView: View {
             RefreshReminder.dismissBanner()
             showRefreshBanner = false
         })
-        case .update(let version): UpdateBanner(latestVersion: version)
+        case .update(let update): UpdateBanner(update: update, onDismiss: {
+            UpdateChecker.dismiss(update.version)
+            availableUpdate = nil
+        })
         case nil: EmptyView()
         }
     }
@@ -92,6 +95,6 @@ struct MainTabView: View {
 
     private func refreshChecks() {
         showRefreshBanner = RefreshReminder.onForeground()
-        Task { availableUpdate = await UpdateChecker.fetchLatestVersion() }
+        Task { availableUpdate = await UpdateChecker.fetchUpdate() }
     }
 }

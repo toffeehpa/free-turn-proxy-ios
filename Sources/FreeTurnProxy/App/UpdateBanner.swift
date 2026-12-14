@@ -1,17 +1,30 @@
 import SwiftUI
 
 struct UpdateBanner: View {
-    let latestVersion: String
+    let update: UpdateChecker.Update
+    let onDismiss: () -> Void
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("Доступна новая версия \(latestVersion) — обновите приложение", systemImage: "arrow.down.circle.fill")
+        HStack(spacing: 12) {
+            Label("Доступна версия \(update.version)", systemImage: "arrow.down.circle.fill")
                 .font(.subheadline.bold())
                 .foregroundStyle(.white)
 
-            Text("Откройте SideStore → Sources → Free Turn → Update")
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.9))
+            Spacer(minLength: 8)
+
+            Button("Обновить") {
+                openURL(UpdateChecker.installURL(for: update.downloadURL,
+                                                 inLiveContainer: UpdateChecker.inLiveContainer))
+            }
+            .font(.subheadline.bold())
+            .foregroundStyle(.white)
+
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.white)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
