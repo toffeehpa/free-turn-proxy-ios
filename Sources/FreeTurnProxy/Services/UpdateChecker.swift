@@ -19,7 +19,7 @@ enum UpdateChecker {
     }
 
     // Асинхронно получает последнюю версию из apps.json.
-    // Возвращает её, если она новее текущей и не скрыта, иначе nil.
+    // Возвращает её, если она новее текущей, иначе nil.
     static func fetchUpdate() async -> Update? {
         guard let (data, _) = try? await URLSession.shared.data(from: appsJSONURL),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -27,13 +27,8 @@ enum UpdateChecker {
               let app = apps.first,
               let latest = app["version"] as? String,
               let download = (app["downloadURL"] as? String).flatMap({ URL(string: $0) }) else { return nil }
-        guard isNewer(latest, than: currentVersion),
-              latest != UserDefaults.standard.string(forKey: DefaultsKeys.dismissedUpdateVersion) else { return nil }
+        guard isNewer(latest, than: currentVersion) else { return nil }
         return Update(version: latest, downloadURL: download)
-    }
-
-    static func dismiss(_ version: String) {
-        UserDefaults.standard.set(version, forKey: DefaultsKeys.dismissedUpdateVersion)
     }
 
     // LiveContainer выставляет LC_HOME_PATH каждому запущенному в нём приложению.

@@ -7,6 +7,7 @@ struct TunnelView: View {
     @ObservedObject private var captcha = CaptchaController.shared
     @State private var showServers = false
     @State private var showAccount = false
+    @Environment(\.availableUpdate) private var availableUpdate
     @State private var pendingAdd: AddSource?
     @State private var showUndo = false
     @State private var showImportPicker = false
@@ -61,12 +62,15 @@ struct TunnelView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { showAccount = true } label: {
                         Image(systemName: "person.crop.circle").font(.title2)
+                            .overlay(alignment: .topTrailing) {
+                                if availableUpdate != nil { UpdateDot() }
+                            }
                     }
                     .accessibilityLabel("Аккаунт")
                 }
             }
             .sheet(isPresented: $showAccount) {
-                AccountSheet()
+                AccountSheet(update: availableUpdate)
             }
             .navigationDestination(for: ProfileRoute.self) { route in
                 switch route {

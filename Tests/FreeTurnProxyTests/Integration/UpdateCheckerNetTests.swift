@@ -5,13 +5,11 @@ final class UpdateCheckerNetTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        UserDefaults.standard.removeObject(forKey: DefaultsKeys.dismissedUpdateVersion)
         MockURLProtocol.register()
     }
 
     override func tearDown() {
         MockURLProtocol.unregister()
-        UserDefaults.standard.removeObject(forKey: DefaultsKeys.dismissedUpdateVersion)
         super.tearDown()
     }
 
@@ -27,16 +25,6 @@ final class UpdateCheckerNetTests: XCTestCase {
         let result = await UpdateChecker.fetchUpdate()
         XCTAssertEqual(result, UpdateChecker.Update(version: "999.0.0",
                                                     downloadURL: URL(string: "https://example.com/a.ipa")!))
-    }
-
-    func test_dismissedVersion_nil() async {
-        MockURLProtocol.stub(
-            urlContains: "apps.json",
-            with: .http(status: 200, body: appsJSON(version: "999.0.0"))
-        )
-        UpdateChecker.dismiss("999.0.0")
-        let result = await UpdateChecker.fetchUpdate()
-        XCTAssertNil(result)
     }
 
     func test_olderVersion_nil() async {

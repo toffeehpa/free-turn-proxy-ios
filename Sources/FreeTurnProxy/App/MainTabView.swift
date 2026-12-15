@@ -7,42 +7,20 @@ struct MainTabView: View {
     @State private var showRefreshBanner = false
     @State private var availableUpdate: UpdateChecker.Update?
 
-    private enum ActiveBanner {
-        case refresh
-        case update(UpdateChecker.Update)
-    }
-
-    private var activeBannerKind: ActiveBanner? {
-        if showRefreshBanner { return .refresh }
-        if let update = availableUpdate { return .update(update) }
-        return nil
-    }
-
-    private var isBannerVisible: Bool { activeBannerKind != nil }
-
-    @ViewBuilder private var activeBanner: some View {
-        switch activeBannerKind {
-        case .refresh: RefreshReminderBanner(onDismiss: {
-            RefreshReminder.dismissBanner()
-            showRefreshBanner = false
-        })
-        case .update(let update): UpdateBanner(update: update, onDismiss: {
-            UpdateChecker.dismiss(update.version)
-            availableUpdate = nil
-        })
-        case nil: EmptyView()
-        }
-    }
-
     var body: some View {
         VStack(spacing: 0) {
-            activeBanner
+            if showRefreshBanner {
+                RefreshReminderBanner(onDismiss: {
+                    RefreshReminder.dismissBanner()
+                    showRefreshBanner = false
+                })
+            }
 
             // Captcha-оверлей — отдельный слой ZStack поверх экрана, а не .overlay
             // внутри него: так тапы по фону не конкурируют с жестами навигации.
             ZStack {
                 TunnelView()
-                    .environment(\.isBannerVisible, isBannerVisible)
+                    .environment(\.availableUpdate, availableUpdate)
 
                 if captcha.isPresented, let url = captcha.pendingURL {
                     CaptchaSolveView(url: url) {

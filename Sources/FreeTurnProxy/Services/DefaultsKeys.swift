@@ -16,5 +16,4 @@ enum DefaultsKeys {
     static let lastRunVersion = "lastRunVersion.v1"
     static let splitTunnelMeta = "splitTunnelMeta.v1"
     static let logsMinLevel = "logsMinLevel.v1"
-    static let dismissedUpdateVersion = "dismissedUpdateVersion.v1"
 }
