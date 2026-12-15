@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2.png",
+      "filename" : "icon.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2 1.png",
+      "filename" : "icon-2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2 2.png",
+      "filename" : "icon-3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

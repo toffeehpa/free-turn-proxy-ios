@@ -1,15 +1,15 @@
 {
-  "name": "Free Turn",
+  "name": "FreeTurn",
   "identifier": "com.freeturn.source",
-  "subtitle": "Источник SideStore для Free Turn",
+  "subtitle": "Источник SideStore для FreeTurn",
   "apps": [
     {
-      "name": "Free Turn",
+      "name": "FreeTurn",
       "bundleIdentifier": "com.freeturn.proxy",
-      "developerName": "tremendous-stimulus",
+      "developerName": "toffeehpa",
       "subtitle": "Обход блокировок через VK TURN",
       "localizedDescription": "Поднимает на устройстве локальный прокси, через который AmneziaWG/WireGuard тоннелируется в TURN-серверы VK под видом медиатрафика видеозвонка.",
-      "iconURL": "https://raw.githubusercontent.com/tremendous-stimulus/free-turn-proxy-ios/main/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/toffeehpa/free-turn-proxy-ios/main/icon.png",
       "tintColor": "1E88E5",
       "category": "utilities",
       "screenshotURLs": [],

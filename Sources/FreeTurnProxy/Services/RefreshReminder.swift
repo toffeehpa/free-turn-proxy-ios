@@ -53,7 +53,7 @@ enum RefreshReminder {
         center.removePendingNotificationRequests(withIdentifiers: [missedOpenPushID])
         let content = UNMutableNotificationContent()
         content.title = "Не забудьте про SideStore"
-        content.body = "Вы давно не открывали Free Turn — если профиль не обновился сам, приложение скоро перестанет работать. Откройте SideStore → My Apps → Refresh All."
+        content.body = "Вы давно не открывали FreeTurn — если профиль не обновился сам, приложение скоро перестанет работать. Откройте SideStore → My Apps → Refresh All."
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: missedOpenPushInterval, repeats: false)
         let req = UNNotificationRequest(identifier: missedOpenPushID, content: content, trigger: trigger)

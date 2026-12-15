@@ -5,12 +5,12 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Free Turn Test</string>
+	<string>FreeTurn Test</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Free Turn Proxy конфигурация</string>
+			<string>Конфигурация FreeTurn</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -70,7 +70,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Free Turn Proxy конфигурация</string>
+			<string>Конфигурация FreeTurn</string>
 			<key>UTTypeIdentifier</key>
 			<string>com.freeturn.proxy.config</string>
 			<key>UTTypeTagSpecification</key>

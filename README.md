@@ -1,6 +1,6 @@
-# Free Turn (iOS)
+# FreeTurn (iOS)
 
-iOS-клиент [free-turn-proxy](https://github.com/tremendous-stimulus/free-turn-proxy): поднимает на устройстве локальный прокси, через который AmneziaWG/WireGuard тоннелируется в TURN-серверы VK под видом медиатрафика видеозвонка. SwiftUI, iOS 16+. 
+iOS-клиент [free-turn-proxy](https://github.com/toffeehpa/free-turn-proxy): поднимает на устройстве локальный прокси, через который AmneziaWG/WireGuard тоннелируется в TURN-серверы VK под видом медиатрафика видеозвонка. SwiftUI, iOS 16+. 
 
 
 ## Установка через SideStore
@@ -10,10 +10,10 @@ iOS-клиент [free-turn-proxy](https://github.com/tremendous-stimulus/free-t
 3. В SideStore откройте **Sources → +** и вставьте ссылку на источник:
 
    ```
-   https://raw.githubusercontent.com/tremendous-stimulus/free-turn-proxy-ios/main/apps.json
+   https://raw.githubusercontent.com/toffeehpa/free-turn-proxy-ios/main/apps.json
    ```
 
-4. Откройте источник «Free Turn» и нажмите кнопку **Install**.
+4. Откройте источник «FreeTurn» и нажмите кнопку **Install**.
 5. Приложение автоматически отслеживает новые релизы, для обновления включите LocalDevVPN, откройте SideStore (вкладка **My Apps**) и нажмите кнопку **Update**.
 
 ## Установка через TestFlight
@@ -22,7 +22,7 @@ iOS-клиент [free-turn-proxy](https://github.com/tremendous-stimulus/free-t
 
 ## Поддержать проект
 
-Free Turn - некоммерческий проект без рекламы и встроенных транзакций. Поддержите разработку - любая сумма поможет выпускать регулярные обновления.
+FreeTurn - некоммерческий проект без рекламы и встроенных транзакций. Поддержите разработку - любая сумма поможет выпускать регулярные обновления.
 - [Tribute](https://web.tribute.tg/d/OYv)
 - USDT (TRC20): `TYYYNwFYVWrhFymDDvJJYqig48mEoPJWJs`
 - TON: `UQAyHqBriXEe7VHGNGM1m0MEF6oy5PDCQbqh0m6C6JB5jZXf`

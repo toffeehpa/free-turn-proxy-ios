@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2.png",
+      "filename" : "icon.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -13,7 +13,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2 1.png",
+      "filename" : "icon-dark.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -25,7 +25,7 @@
           "value" : "tinted"
         }
       ],
-      "filename" : "1781737992174-019ed7db-6b38-7e3d-9408-86922f53b356-2 2.png",
+      "filename" : "icon-tinted.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

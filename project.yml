@@ -31,7 +31,7 @@ targets:
         embed: true
         codeSign: true
 
-  # Тестовая сборка: отдельный bundle id + имя «Free Turn Test» + иконка с
+  # Тестовая сборка: отдельный bundle id + имя «FreeTurn Test» + иконка с
   # плашкой TEST. Ставится рядом с продом, не конфликтует. Используется как
   # локально (схема FreeTurnProxyTest), так и в воркфлоу testing.yml.
   FreeTurnProxyTest:

@@ -75,7 +75,7 @@ struct HelpView: View {
                             }
                         }
                     Text("·")
-                    Link("GitHub", destination: URL(string: "https://github.com/tremendous-stimulus/free-turn-proxy-ios")!)
+                    Link("GitHub", destination: URL(string: "https://github.com/toffeehpa/free-turn-proxy-ios")!)
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)
