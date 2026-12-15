@@ -38,7 +38,7 @@ final class SmokeTests: XCTestCase {
     // MARK: – Туннель: меню «+»
 
     func test_addMenu_showsExpectedItems() {
-        let addButton = app.buttons["Добавить профиль"]
+        let addButton = app.buttons["Добавить сервер"]
         XCTAssertTrue(addButton.waitForExistence(timeout: 3))
         addButton.tap()
         XCTAssertTrue(app.buttons["Настроить вручную"].waitForExistence(timeout: 2))

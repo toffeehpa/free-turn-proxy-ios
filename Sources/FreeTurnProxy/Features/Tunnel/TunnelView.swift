@@ -6,6 +6,7 @@ struct TunnelView: View {
     @ObservedObject private var store = ConfigStore.shared
     @ObservedObject private var captcha = CaptchaController.shared
     @State private var showServers = false
+    @State private var pendingAdd: AddSource?
     @State private var showUndo = false
     @State private var showImportPicker = false
     @State private var showLinkInput = false
@@ -30,16 +31,22 @@ struct TunnelView: View {
 
     var body: some View {
         NavigationStack(path: $navPath) {
-            ScrollView {
-                VStack(spacing: 24) {
-                    configsSection
-                    if let c = store.selected {
-                        activeConfigSection(c)
+            Group {
+                if store.configs.isEmpty {
+                    emptyState
+                } else {
+                    ScrollView {
+                        VStack(spacing: 24) {
+                            configsSection
+                            if let c = store.selected {
+                                activeConfigSection(c)
+                            }
+                        }
+                        .padding()
                     }
+                    .scrollDismissesKeyboard(.interactively)
                 }
-                .padding()
             }
-            .scrollDismissesKeyboard(.interactively)
             .bottomBar {
                 if store.selected != nil {
                     VStack(spacing: 12) {
@@ -51,9 +58,6 @@ struct TunnelView: View {
             }
             .navigationTitle("Профили")
             .navigationBarTitleDisplayMode(isBannerVisible ? .inline : .large)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) { addConfigMenu }
-            }
             .navigationDestination(for: ProfileRoute.self) { route in
                 switch route {
                 case .existing(let id):
@@ -68,8 +72,14 @@ struct TunnelView: View {
             } message: {
                 Text(vm.errorText ?? "")
             }
-            .sheet(isPresented: $showServers) {
-                ServersSheet(vm: vm)
+            // Лист или алерт добавления нельзя показать, пока «Серверы» ещё закрывается.
+            .sheet(isPresented: $showServers, onDismiss: {
+                if let source = pendingAdd {
+                    pendingAdd = nil
+                    startAdd(source)
+                }
+            }) {
+                ServersSheet(vm: vm) { pendingAdd = $0 }
             }
             .sheet(isPresented: $showQRScan) {
                 FreeturnLinkScanSheet { cfg in addAndOpen(cfg) }
@@ -309,38 +319,45 @@ struct TunnelView: View {
 
     // MARK: – Saved configs
 
-    private var addConfigMenu: some View {
-        Menu {
-            Button {
-                addAndOpen(SavedConfig(name: "", peer: ""))
-            } label: { Label("Настроить вручную", systemImage: "square.and.pencil") }
-            Button {
-                showLinkInput = true
-            } label: { Label("Ввести ссылку", systemImage: "link") }
-            Button {
-                showQRScan = true
-            } label: { Label("Сканировать QR", systemImage: "qrcode.viewfinder") }
-            Button {
-                showImportPicker = true
-            } label: { Label("Загрузить файл", systemImage: "doc.badge.plus") }
-        } label: {
-            Image(systemName: "plus")
+    private func startAdd(_ source: AddSource) {
+        switch source {
+        case .manual: addAndOpen(SavedConfig(name: "", peer: ""))
+        case .link:   showLinkInput = true
+        case .qr:     showQRScan = true
+        case .file:   showImportPicker = true
         }
-        .accessibilityLabel("Добавить профиль")
-        .disabled(proxy.isRunning)
+    }
+
+    @ViewBuilder
+    private var emptyState: some View {
+        if #available(iOS 17, *) {
+            ContentUnavailableView {
+                Label("Нет серверов", systemImage: "server.rack")
+            } actions: {
+                addFirstServer
+            }
+        } else {
+            VStack(spacing: 16) {
+                Image(systemName: "server.rack")
+                    .font(.system(size: 48))
+                    .foregroundStyle(.secondary)
+                Text("Нет серверов").font(.title2.bold())
+                addFirstServer
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private var addFirstServer: some View {
+        AddServerMenu(onSelect: startAdd) { Text("Добавить сервер") }
+            .menuStyle(.button)
+            .buttonStyle(.borderedProminent)
     }
 
     private var configsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             if showNewModeHint { newModeHintBubble }
             if store.showShakeHint { shakeHintBubble }
-
-            if store.configs.isEmpty {
-                Text("Нет сохранённых профилей. Нажмите «Добавить», чтобы создать первый.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
         }
         .animation(.default, value: store.showShakeHint)
     }
