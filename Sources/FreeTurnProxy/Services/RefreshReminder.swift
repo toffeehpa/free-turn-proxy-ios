@@ -10,6 +10,8 @@ import UserNotifications
 // напоминание: баннер в приложении раз в 3 суток + пуш, если приложение вообще
 // не открывали 2 суток.
 enum RefreshReminder {
+    // Выключено, пока у FreeTurn нет своего источника в SideStore.
+    static let isEnabled = false
     static let bannerInterval: TimeInterval = 3 * 86400
     static let missedOpenPushInterval: TimeInterval = 2 * 86400
     private static let missedOpenPushID = "sidestore-refresh-reminder"
@@ -27,6 +29,11 @@ enum RefreshReminder {
     // Вызывается при каждом возврате приложения в форграунд.
     @discardableResult
     static func onForeground(now: Date = Date()) -> Bool {
+        guard isEnabled else {
+            // Пуш, запланированный до выключения, иначе всё равно долетит.
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [missedOpenPushID])
+            return false
+        }
         let defaults = UserDefaults.standard
         var anchorAt = defaults.object(forKey: DefaultsKeys.refreshBannerAnchorAt) as? Date
         if anchorAt == nil {
