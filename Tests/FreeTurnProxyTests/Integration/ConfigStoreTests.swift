@@ -72,6 +72,18 @@ final class ConfigStoreTests: XCTestCase {
         XCTAssertNil(store.lastDeleted)
     }
 
+    func test_move_keepsSelectionAndPersistsOrder() {
+        let store = ConfigStore(defaults: defaults)
+        let a = sample("A"), b = sample("B"), c = sample("C")
+        store.add(a); store.add(b); store.add(c)
+        store.select(b.id)
+        store.move(fromOffsets: IndexSet(integer: 2), toOffset: 0)
+        XCTAssertEqual(store.configs.map(\.name), ["C", "A", "B"])
+        XCTAssertEqual(store.selectedID, b.id)
+        let reloaded = ConfigStore(defaults: defaults)
+        XCTAssertEqual(reloaded.configs.map(\.name), ["C", "A", "B"])
+    }
+
     // MARK: – Persist
 
     func test_persistAndReload_keepsConfigsAndSelection() {

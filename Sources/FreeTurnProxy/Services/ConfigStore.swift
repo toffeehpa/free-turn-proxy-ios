@@ -86,6 +86,11 @@ final class ConfigStore: ObservableObject {
         persistSelected()
     }
 
+    func move(fromOffsets source: IndexSet, toOffset destination: Int) {
+        configs.move(fromOffsets: source, toOffset: destination)
+        persist()
+    }
+
     // MARK: – Импорт / экспорт (.freeturn)
 
     // Открыли .freeturn через приложение — парсим тем же методом и отдаём

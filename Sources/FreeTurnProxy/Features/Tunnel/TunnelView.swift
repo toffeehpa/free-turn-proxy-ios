@@ -5,7 +5,7 @@ struct TunnelView: View {
     @ObservedObject private var proxy = ProxyManager.shared
     @ObservedObject private var store = ConfigStore.shared
     @ObservedObject private var captcha = CaptchaController.shared
-    @State private var pendingDelete: SavedConfig?
+    @State private var showServers = false
     @State private var showUndo = false
     @State private var showImportPicker = false
     @State private var showLinkInput = false
@@ -68,14 +68,8 @@ struct TunnelView: View {
             } message: {
                 Text(vm.errorText ?? "")
             }
-            .sheet(isPresented: .isNotNil($vm.shareURL)) {
-                if let url = vm.shareURL { ShareSheet(items: [url]) }
-            }
-            .sheet(isPresented: .isNotNil($vm.shareLink)) {
-                if let link = vm.shareLink {
-                    if vm.shareLinkIsQR { FreeturnLinkShareView(link: link) }
-                    else { ShareSheet(items: [link]) }
-                }
+            .sheet(isPresented: $showServers) {
+                ServersSheet(vm: vm)
             }
             .sheet(isPresented: $showQRScan) {
                 FreeturnLinkScanSheet { cfg in addAndOpen(cfg) }
@@ -95,20 +89,15 @@ struct TunnelView: View {
             } message: {
                 Text("Вставьте ссылку freeturn://, полученную от владельца сервера")
             }
-            .alert("Удалить «\(pendingDelete?.name ?? "")»?",
-                   isPresented: .isNotNil($pendingDelete),
-                   presenting: pendingDelete) { c in
-                Button("Удалить", role: .destructive) { store.delete(c) }
-                Button("Отмена", role: .cancel) {}
-            }
-            .alert("Вернуть удалённый профиль?", isPresented: $showUndo,
+            .alert("Вернуть удалённый сервер?", isPresented: $showUndo,
                    presenting: store.lastDeleted) { _ in
                 Button("Вернуть") { store.undoDelete() }
                 Button("Отмена", role: .cancel) {}
             } message: { d in
                 Text("«\(d.config.name)»")
             }
-            .onShake { if store.lastDeleted != nil { showUndo = true } }
+            // Пока открыт лист «Серверы», отмену удаления показывает он.
+            .onShake { if !showServers && store.lastDeleted != nil { showUndo = true } }
             .onChange(of: store.pendingImport) { cfg in
                 guard let cfg else { return }
                 addAndOpen(cfg)
@@ -181,6 +170,9 @@ struct TunnelView: View {
                     Text(c.name).tag(Optional(c.id))
                 }
             }
+            .disabled(proxy.isRunning)
+            Divider()
+            Button("Управление серверами") { showServers = true }
         } label: {
             HStack(spacing: 6) {
                 Text(store.selected?.name ?? "")
@@ -193,7 +185,6 @@ struct TunnelView: View {
         .menuStyle(.button)
         .glassButtonStyle()
         .controlSize(.large)
-        .disabled(proxy.isRunning)
     }
 
     private var selectedServer: Binding<UUID?> {
@@ -349,56 +340,9 @@ struct TunnelView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
-                ForEach(store.configs) { configRow($0) }
             }
         }
         .animation(.default, value: store.showShakeHint)
-    }
-
-    private func configRow(_ c: SavedConfig) -> some View {
-        let isSelected = store.selectedID == c.id
-        return HStack(spacing: 12) {
-            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(isSelected ? .blue : .secondary)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(c.name).font(.subheadline.bold())
-                Text(c.peer).font(.caption.monospaced()).foregroundStyle(.secondary)
-                    .lineLimit(1).truncationMode(.middle)
-            }
-            Spacer()
-            Menu {
-                Button {
-                    navPath.append(ProfileRoute.existing(c.id))
-                } label: { Label("Редактировать", systemImage: "pencil") }
-                    .disabled(proxy.isRunning && isSelected)
-                Menu {
-                    Button {
-                        vm.share(c)
-                    } label: { Label("Файл", systemImage: "doc") }
-                    Button {
-                        vm.shareLinkText(c)
-                    } label: { Label("Ссылка", systemImage: "link") }
-                    Button {
-                        vm.shareLinkQR(c)
-                    } label: { Label("QR-код", systemImage: "qrcode") }
-                } label: {
-                    Label("Поделиться", systemImage: "square.and.arrow.up")
-                }
-                Button(role: .destructive) {
-                    pendingDelete = c
-                } label: { Label("Удалить", systemImage: "trash") }
-                    .disabled(proxy.isRunning && isSelected)
-            } label: {
-                Image(systemName: "ellipsis.circle").foregroundStyle(.secondary)
-            }
-        }
-        .padding(12)
-        .background(isSelected ? Color.blue.opacity(0.12) : Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .contentShape(Rectangle())
-        .onTapGesture { if !proxy.isRunning { store.select(c.id) } }
-        .opacity(proxy.isRunning && !isSelected ? 0.4 : 1)
     }
 
     // Подсказка про новый режим подключения — в отличие от shakeHintBubble не
