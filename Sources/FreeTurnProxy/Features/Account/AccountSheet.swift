@@ -29,6 +29,7 @@ struct AccountSheet: View {
                                 .frame(width: 22, height: 22)
                         }
                     }
+                    NavigationLink("Настройки") { SettingsView() }
                 }
             }
             .navigationTitle("Аккаунт")

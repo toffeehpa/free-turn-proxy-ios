@@ -2,12 +2,6 @@ import SwiftUI
 
 struct HelpView: View {
 
-    // Скрытая диагностика: 5 тапов по версии показывают ID приложения и
-    // сессии — те же, что уходят с логами в телеметрию, полезно сверить
-    // при разборе жалобы.
-    @State private var versionTapCount = 0
-    @State private var showDiagnosticIDs = false
-
     private let faq: [(q: String, a: String)] = [
         ("Как работает приложение?",
          "Оно устанавливает соединение с сервером, на котором работает VPN, через VK-звонок. Это соединение возможно даже когда включены белые списки интернета. Подробнее: https://github.com/samosvalishe/free-turn-proxy"),
@@ -41,36 +35,9 @@ struct HelpView: View {
                     .padding(.vertical, 10)
                     Divider()
                 }
-
-                HStack(spacing: 6) {
-                    Text("Версия \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")")
-                        .onTapGesture {
-                            versionTapCount += 1
-                            if versionTapCount >= 5 {
-                                versionTapCount = 0
-                                showDiagnosticIDs = true
-                            }
-                        }
-                    Text("·")
-                    Link("GitHub", destination: URL(string: "https://github.com/toffeehpa/free-turn-proxy-ios")!)
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity)
-                .padding(.top, 8)
             }
             .padding()
         }
         .navigationTitle("Справка")
-        .alert("Диагностика", isPresented: $showDiagnosticIDs) {
-            Button("Скопировать") { UIPasteboard.general.string = diagnosticIDsText }
-            Button("OK") {}
-        } message: {
-            Text(diagnosticIDsText)
-        }
-    }
-
-    private var diagnosticIDsText: String {
-        "ID приложения: \(ErrorLogger.clientId)\nID сессии: \(ErrorLogger.shared.sessionTag)"
     }
 }

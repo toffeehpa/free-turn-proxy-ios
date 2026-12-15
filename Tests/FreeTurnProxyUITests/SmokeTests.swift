@@ -59,14 +59,20 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(gear.waitForExistence(timeout: 3))
         gear.tap()
 
-        // Шит настроек: ждём тумблеры.
-        let toggle1 = app.switches.matching(NSPredicate(
-            format: "label CONTAINS[cd] 'диагностику'")).firstMatch
-        XCTAssertTrue(toggle1.waitForExistence(timeout: 3))
-
-        let toggle2 = app.switches.matching(NSPredicate(
+        // Шит настроек логов: ждём тумблер.
+        let toggle = app.switches.matching(NSPredicate(
             format: "label CONTAINS[cd] 'между подключениями'")).firstMatch
-        XCTAssertTrue(toggle2.exists)
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+    }
+
+    // MARK: – Настройки
+
+    func test_settings_telemetryToggleVisible() {
+        openAccount()
+        app.buttons["Настройки"].tap()
+        let toggle = app.switches.matching(NSPredicate(
+            format: "label CONTAINS[cd] 'диагностику'")).firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
     }
 
     // MARK: – Помощь

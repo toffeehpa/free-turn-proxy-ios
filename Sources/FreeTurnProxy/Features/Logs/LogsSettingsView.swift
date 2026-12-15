@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct LogsSettingsView: View {
-    @AppStorage(DefaultsKeys.telemetryEnabled) private var telemetryEnabled = true
     @AppStorage(DefaultsKeys.persistLogs) private var persistLogs = false
     @AppStorage(DefaultsKeys.logsMinLevel) private var logsMinLevel = ErrorLogger.LogLevel.wrn.rawValue
     @Environment(\.dismiss) private var dismiss
@@ -10,16 +9,6 @@ struct LogsSettingsView: View {
         NavigationStack {
             List {
                 Section {
-                    Toggle(isOn: $telemetryEnabled) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("Отправлять диагностику")
-                            Text("Анонимные технические логи помогают находить и исправлять сбои подключения. Личные данные не передаются.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .tint(.green)
-
                     Toggle(isOn: $persistLogs) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Сохранять логи между подключениями")
