@@ -35,4 +35,4 @@ Pull request'ы приветствуются — багфиксы, улучше�
 
 ## Остались вопросы?
 
-Пишите в [Telegram](https://t.me/freeturnproxy_ios_help_bot)
+Пишите в [группу проекта](https://t.me/+n0K5nDUXU1sxOWVh) в Telegram.

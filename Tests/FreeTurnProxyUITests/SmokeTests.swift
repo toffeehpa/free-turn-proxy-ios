@@ -77,9 +77,9 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(first.waitForExistence(timeout: 3))
     }
 
-    func test_help_supportButtonVisible() {
+    func test_help_groupButtonVisible() {
         app.tabBars.firstMatch.buttons["Помощь"].tap()
-        let support = app.staticTexts["Написать в поддержку"]
-        XCTAssertTrue(support.waitForExistence(timeout: 3))
+        let group = app.staticTexts["Группа проекта"]
+        XCTAssertTrue(group.waitForExistence(timeout: 3))
     }
 }
