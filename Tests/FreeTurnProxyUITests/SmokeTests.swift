@@ -21,11 +21,10 @@ final class SmokeTests: XCTestCase {
 
     // MARK: – Навигация
 
-    func test_allTabsExist() {
-        let bar = app.tabBars.firstMatch
-        XCTAssertTrue(bar.buttons["Профили"].exists)
-        XCTAssertTrue(bar.buttons["Логи"].exists)
-        XCTAssertTrue(bar.buttons["Помощь"].exists)
+    func test_accountSheetRows() {
+        openAccount()
+        XCTAssertTrue(app.buttons["Логи"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Справка"].exists)
     }
 
     // MARK: – Туннель: без конфигурации
@@ -50,7 +49,8 @@ final class SmokeTests: XCTestCase {
     // MARK: – Логи
 
     func test_logs_settingsButtonOpensSheet() {
-        app.tabBars.firstMatch.buttons["Логи"].tap()
+        openAccount()
+        app.buttons["Логи"].tap()
         // Ждём навигационный заголовок.
         let title = app.navigationBars["Логи"]
         XCTAssertTrue(title.waitForExistence(timeout: 3))
@@ -72,14 +72,21 @@ final class SmokeTests: XCTestCase {
     // MARK: – Помощь
 
     func test_help_firstFAQQuestionVisible() {
-        app.tabBars.firstMatch.buttons["Помощь"].tap()
+        openAccount()
+        app.buttons["Справка"].tap()
         let first = app.staticTexts["Как работает приложение?"]
         XCTAssertTrue(first.waitForExistence(timeout: 3))
     }
 
     func test_help_groupButtonVisible() {
-        app.tabBars.firstMatch.buttons["Помощь"].tap()
+        openAccount()
         let group = app.staticTexts["Группа проекта"]
         XCTAssertTrue(group.waitForExistence(timeout: 3))
+    }
+
+    private func openAccount() {
+        let account = app.buttons["Аккаунт"]
+        XCTAssertTrue(account.waitForExistence(timeout: 3))
+        account.tap()
     }
 }

@@ -6,6 +6,7 @@ struct TunnelView: View {
     @ObservedObject private var store = ConfigStore.shared
     @ObservedObject private var captcha = CaptchaController.shared
     @State private var showServers = false
+    @State private var showAccount = false
     @State private var pendingAdd: AddSource?
     @State private var showUndo = false
     @State private var showImportPicker = false
@@ -17,7 +18,6 @@ struct TunnelView: View {
     // (галочка в TunnelDetailView) в ConfigStore не попадают. Ключ — id
     // черновика, тот же, что уходит в navPath как ProfileRoute.new(id:).
     @State private var pendingDrafts: [UUID: SavedConfig] = [:]
-    @Environment(\.isBannerVisible) private var isBannerVisible
     // Ненавязчивая подсказка про новый режим подключения — только тем, кто
     // обновился с предыдущей версии (на свежей установке нечего «пробовать
     // заново», режим и так дефолтный). Флаг считается один раз на старте
@@ -56,8 +56,18 @@ struct TunnelView: View {
                     .padding()
                 }
             }
-            .navigationTitle("Профили")
-            .navigationBarTitleDisplayMode(isBannerVisible ? .inline : .large)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button { showAccount = true } label: {
+                        Image(systemName: "person.crop.circle").font(.title2)
+                    }
+                    .accessibilityLabel("Аккаунт")
+                }
+            }
+            .sheet(isPresented: $showAccount) {
+                AccountSheet()
+            }
             .navigationDestination(for: ProfileRoute.self) { route in
                 switch route {
                 case .existing(let id):

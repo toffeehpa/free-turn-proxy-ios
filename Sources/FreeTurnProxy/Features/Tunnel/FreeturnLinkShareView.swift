@@ -35,7 +35,7 @@ struct FreeturnLinkShareView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     
-                    Text("Отсканируйте QR во вкладке \"Профили\" > \"+\" > \"Сканировать QR\"")
+                    Text("Отсканируйте QR: \"Управление серверами\" > \"+\" > \"Сканировать QR\"")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

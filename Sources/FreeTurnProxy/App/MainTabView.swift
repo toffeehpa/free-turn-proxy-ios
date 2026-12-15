@@ -1,10 +1,8 @@
 import SwiftUI
 
 struct MainTabView: View {
-    @ObservedObject private var store = ConfigStore.shared
     @ObservedObject private var captcha = CaptchaController.shared
     @Environment(\.scenePhase) private var scenePhase
-    @State private var tab = 0
     @AppStorage(DefaultsKeys.telemetryOnboarded) private var onboarded = false
     @State private var showRefreshBanner = false
     @State private var availableUpdate: UpdateChecker.Update?
@@ -40,33 +38,11 @@ struct MainTabView: View {
         VStack(spacing: 0) {
             activeBanner
 
-            // Captcha-оверлей — отдельный слой ZStack поверх TabView, а не .overlay
-            // внутри него: так тапы по фону не конкурируют с жестами TabView.
+            // Captcha-оверлей — отдельный слой ZStack поверх экрана, а не .overlay
+            // внутри него: так тапы по фону не конкурируют с жестами навигации.
             ZStack {
-                TabView(selection: $tab) {
-
-                    TunnelView()
-                        .tabItem { Label("Профили", systemImage: "arrow.up.arrow.down") }
-                        .tag(UIState.tunnelTabTag)
-
-                    NavigationStack {
-                        LogsView()
-                    }
-                    .tabItem { Label("Логи", systemImage: "doc.text") }
-                    .tag(1)
-
-                    NavigationStack {
-                        HelpView()
-                    }
-                    .tabItem { Label("Помощь", systemImage: "questionmark.circle") }
-                    .tag(2)
-                }
-                .environment(\.isBannerVisible, isBannerVisible)
-                .onChange(of: tab) { newTab in UIState.currentTab = newTab }
-                .onAppear { UIState.currentTab = tab }
-                .onChange(of: store.pendingImport) { cfg in
-                    if cfg != nil { tab = 0 }
-                }
+                TunnelView()
+                    .environment(\.isBannerVisible, isBannerVisible)
 
                 if captcha.isPresented, let url = captcha.pendingURL {
                     CaptchaSolveView(url: url) {
@@ -89,7 +65,7 @@ struct MainTabView: View {
         )) {
             Button("Понятно") { onboarded = true }
         } message: {
-            Text("Приложение анонимно отправляет технические логи подключения. Это помогает находить и исправлять сбои. Личные данные не передаются.\n\nОтключить можно в настройках вкладки «Логи».")
+            Text("Приложение анонимно отправляет технические логи подключения. Это помогает находить и исправлять сбои. Личные данные не передаются.\n\nОтключить можно в настройках логов.")
         }
     }
 
