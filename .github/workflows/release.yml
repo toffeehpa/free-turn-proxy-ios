@@ -88,6 +88,7 @@ jobs:
           jq --arg v "$V" --arg d "$DATE" --arg u "$URL" --argjson s "$SIZE" '
             .apps[0].version = $v
             | .apps[0].versionDate = $d
+            | .apps[0].versionDescription = "Релиз \($v)."
             | .apps[0].downloadURL = $u
             | .apps[0].size = $s
             | .apps[0].versions = ([{version:$v, date:$d, localizedDescription:"Релиз \($v).", downloadURL:$u, size:$s, minOSVersion:"16.0"}]
