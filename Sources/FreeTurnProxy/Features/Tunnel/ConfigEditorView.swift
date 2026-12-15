@@ -113,11 +113,11 @@ struct ConfigEditorView: View {
     private var fields: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LabeledField(title: "Название (обязательно)", icon: "character.cursor.ibeam",
+                LabeledField(title: "Название", icon: "character.cursor.ibeam",
                              placeholder: "Например, Мой сервер", text: $name,
                              error: nameError)
 
-                LabeledField(title: "Адрес сервера (обязательно)", icon: "server.rack",
+                LabeledField(title: "Адрес сервера", icon: "server.rack",
                              placeholder: "1.2.3.4:56000", text: $peer,
                              keyboard: .asciiCapable, error: peerError)
 
