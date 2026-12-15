@@ -42,7 +42,11 @@ struct TunnelView: View {
             .scrollDismissesKeyboard(.interactively)
             .bottomBar {
                 if store.selected != nil {
-                    connectButton.padding()
+                    VStack(spacing: 12) {
+                        serverPicker
+                        connectButton
+                    }
+                    .padding()
                 }
             }
             .navigationTitle("Профили")
@@ -168,6 +172,32 @@ struct TunnelView: View {
                 amneziaHint
             }
         }
+    }
+
+    private var serverPicker: some View {
+        Menu {
+            Picker("Сервер", selection: selectedServer) {
+                ForEach(store.configs) { c in
+                    Text(c.name).tag(Optional(c.id))
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text(store.selected?.name ?? "")
+                Image(systemName: "chevron.up.chevron.down").font(.footnote)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        // Меню раскрывается вверх от кнопки и без .fixed перевернуло бы порядок серверов.
+        .menuOrder(.fixed)
+        .menuStyle(.button)
+        .glassButtonStyle()
+        .controlSize(.large)
+        .disabled(proxy.isRunning)
+    }
+
+    private var selectedServer: Binding<UUID?> {
+        Binding(get: { store.selectedID }, set: { if let id = $0 { store.select(id) } })
     }
 
     @ViewBuilder
@@ -431,6 +461,15 @@ private extension View {
             safeAreaBar(edge: .bottom) { content() }
         } else {
             safeAreaInset(edge: .bottom) { content().background(.bar) }
+        }
+    }
+
+    @ViewBuilder
+    func glassButtonStyle() -> some View {
+        if #available(iOS 26, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered)
         }
     }
 }
