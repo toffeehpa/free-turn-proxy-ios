@@ -40,6 +40,11 @@ struct TunnelView: View {
                 .padding()
             }
             .scrollDismissesKeyboard(.interactively)
+            .bottomBar {
+                if store.selected != nil {
+                    connectButton.padding()
+                }
+            }
             .navigationTitle("Профили")
             .navigationBarTitleDisplayMode(isBannerVisible ? .inline : .large)
             .toolbar {
@@ -158,45 +163,48 @@ struct TunnelView: View {
         VStack(spacing: 14) {
             statusRow(color: statusColor, text: statusMessage)
 
-            if captcha.pendingURL != nil {
-                // Во время капчи: «отключиться» ужимается в кружок-стоп, а
-                // «Показать капчу» занимает оставшееся место справа.
-                HStack(spacing: 12) {
-                    Button { vm.toggle() } label: {
-                        Image(systemName: "stop.fill")
-                            .font(.title3)
-                            .foregroundStyle(.white)
-                            .frame(width: 50, height: 50)
-                            .background(Color.red, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-
-                    Button { captcha.reopen() } label: {
-                        Label("Показать капчу", systemImage: "checkmark.shield")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .tint(.orange)
-                }
-            } else {
-                Button { vm.toggle() } label: {
-                    Label(
-                        proxy.isRunning ? "Отключиться" : "Подключиться",
-                        systemImage: proxy.isRunning ? "stop.fill" : "play.fill"
-                    )
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(proxy.isRunning ? .red : .blue)
-                .disabled(!vm.canConnect && !proxy.isRunning)
-            }
-
             if proxy.state == .connected {
                 statsBlock
                 amneziaHint
             }
+        }
+    }
+
+    @ViewBuilder
+    private var connectButton: some View {
+        if captcha.pendingURL != nil {
+            // Во время капчи: «отключиться» ужимается в кружок-стоп, а
+            // «Показать капчу» занимает оставшееся место справа.
+            HStack(spacing: 12) {
+                Button { vm.toggle() } label: {
+                    Image(systemName: "stop.fill")
+                        .font(.title3)
+                        .foregroundStyle(.white)
+                        .frame(width: 50, height: 50)
+                        .background(Color.red, in: Circle())
+                }
+                .buttonStyle(.plain)
+
+                Button { captcha.reopen() } label: {
+                    Label("Показать капчу", systemImage: "checkmark.shield")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .tint(.orange)
+            }
+        } else {
+            Button { vm.toggle() } label: {
+                Label(
+                    proxy.isRunning ? "Отключиться" : "Подключиться",
+                    systemImage: proxy.isRunning ? "stop.fill" : "play.fill"
+                )
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(proxy.isRunning ? .red : .blue)
+            .disabled(!vm.canConnect && !proxy.isRunning)
         }
     }
 
@@ -412,4 +420,17 @@ struct TunnelView: View {
 enum ProfileRoute: Hashable {
     case existing(UUID)
     case new(id: UUID)
+}
+
+private extension View {
+    // safeAreaBar на iOS 26 сам продлевает scroll edge effect под кнопку,
+    // на старых системах подложку даёт материал бара.
+    @ViewBuilder
+    func bottomBar<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        if #available(iOS 26, *) {
+            safeAreaBar(edge: .bottom) { content() }
+        } else {
+            safeAreaInset(edge: .bottom) { content().background(.bar) }
+        }
+    }
 }
