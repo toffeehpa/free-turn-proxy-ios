@@ -6,7 +6,7 @@ import Foundation
 enum ExternalWGConfigFactory {
     enum FactoryError: LocalizedError {
         case missingAddress
-        var errorDescription: String? { "В конфиге не найден Address — обязателен для локального туннеля" }
+        var errorDescription: String? { "В конфиге нет Address. Он нужен для локального туннеля" }
     }
 
     static func make(remoteConfText: String) throws -> ExternalWGConfig {

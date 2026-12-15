@@ -228,7 +228,7 @@ struct ConfigEditorView: View {
             }
 
             LabeledField(title: "DNS-серверы", icon: "network",
-                         placeholder: "8.8.8.8, 1.1.1.1 — по умолчанию, если пусто", text: $dns,
+                         placeholder: "8.8.8.8, 1.1.1.1 по умолчанию", text: $dns,
                          keyboard: .numbersAndPunctuation, error: dnsError)
         }
     }
@@ -238,7 +238,7 @@ struct ConfigEditorView: View {
     private var otherSection: some View {
         section(title: "Прочее", icon: "ellipsis.circle") {
             LabeledField(title: "Альтернативный TURN-узел", icon: "server.rack",
-                         placeholder: "1.2.3.4:56000 — необязательно", text: $turnEndpoint,
+                         placeholder: "1.2.3.4:56000 (необязательно)", text: $turnEndpoint,
                          keyboard: .asciiCapable, error: turnEndpointError)
 
             LabeledField(title: "Локальный адрес", icon: "antenna.radiowaves.left.and.right",

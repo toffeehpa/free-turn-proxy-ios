@@ -32,7 +32,7 @@ struct LocalWGConfigCard: View {
     }
 
     private var explainer: some View {
-        Text("Общий конфиг WG для всех профилей — настраивается один раз и используется вне зависимости от того, какой профиль сейчас активен")
+        Text("Общий конфиг WG для всех профилей. Настраивается один раз.")
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -136,6 +136,6 @@ struct LocalWGConfigCard: View {
         guard !vm.portText.isEmpty else { return nil }
         guard Validators.port(vm.portText) else { return "Число от 1 до 65535" }
         guard let p = Int(vm.portText), let owner = relayPortOwners[p] else { return nil }
-        return "Порт \(p) занят туннелем \(owner) — укажите другой"
+        return "Порт \(p) занят туннелем \(owner). Укажите другой"
     }
 }

@@ -252,7 +252,7 @@ struct TunnelDetailView: View {
             if let error = legacyVM.inputError {
                 Text(error).font(.caption).foregroundStyle(.red)
             }
-            Text("Конфиг вашего VPN-сервера в приложении не хранится — каждый раз собирается заново из отсканированного/загруженного файла.")
+            Text("Приложение не хранит конфиг VPN-сервера и каждый раз собирает его заново из отсканированного/загруженного файла.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

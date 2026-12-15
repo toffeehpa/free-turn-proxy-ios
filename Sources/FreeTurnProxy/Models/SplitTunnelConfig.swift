@@ -23,8 +23,8 @@ struct SplitTunnelConfig: Codable, Equatable {
 
         var hint: String {
             switch self {
-            case .exclude: return "Перечисленные подсети идут напрямую, мимо VPN. Весь остальной трафик — через VPN."
-            case .include: return "Через VPN идут только перечисленные подсети. Весь остальной трафик — напрямую."
+            case .exclude: return "Перечисленные подсети идут напрямую, мимо VPN. Весь остальной трафик идёт через VPN."
+            case .include: return "Через VPN идут только перечисленные подсети. Весь остальной трафик идёт напрямую."
             }
         }
     }

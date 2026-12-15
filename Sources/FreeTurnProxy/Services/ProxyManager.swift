@@ -369,7 +369,7 @@ final class ProxyManager: ObservableObject {
         if Validators.port(ofEndpoint: relay) == local.port {
             ErrorLogger.shared.appendAppLine(
                 level: "ERR",
-                message: "локальный туннель не поднят: порт \(local.port) занят туннелем (\(relay)) — задайте разные порты"
+                message: "локальный туннель не поднят: порт \(local.port) занят туннелем (\(relay)), задайте разные порты"
             )
             return
         }

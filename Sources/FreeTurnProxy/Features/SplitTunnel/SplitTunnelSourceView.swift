@@ -95,7 +95,7 @@ struct SplitTunnelSourceView: View {
         isRefreshing = true
         refreshError = nil
         let ok = await SplitTunnelListFetcher.refresh(source)
-        if !ok { refreshError = "Не удалось загрузить список — проверьте ссылку и интернет" }
+        if !ok { refreshError = "Не удалось загрузить список. Проверьте ссылку и интернет" }
         isRefreshing = false
         refreshTick += 1
     }

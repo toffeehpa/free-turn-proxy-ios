@@ -18,7 +18,7 @@ enum FreeturnLinkError: LocalizedError, Equatable {
         case .emptyPayload:       return "Пустая ссылка"
         case .invalidBase64:      return "Повреждённая ссылка"
         case .invalidJSON:        return "Повреждённая ссылка"
-        case .unsupportedVersion: return "Ссылка более новой версии — обновите приложение"
+        case .unsupportedVersion: return "Ссылка создана в более новой версии. Обновите приложение"
         case .missingProvider:    return "В ссылке не указан provider"
         case .missingPeer:        return "В ссылке не указан адрес сервера"
         }

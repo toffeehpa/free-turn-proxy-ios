@@ -12,7 +12,7 @@ enum ConfigCodecError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unreadable:
-            return "Файл не похож на профиль FreeTurn — не удалось прочитать ни одного поля"
+            return "Не удалось прочитать ни одного поля. Похоже, это не профиль FreeTurn"
         }
     }
 }

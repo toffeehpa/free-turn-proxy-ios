@@ -42,7 +42,7 @@ struct SplitTunnelSummaryCard: View {
 
     private var summaryLine: String {
         if config.isUnsafeIncludeSetup {
-            return "Список пуст — добавьте источник, иначе весь трафик пойдёт мимо VPN"
+            return "Добавьте источник, иначе весь трафик пойдёт мимо VPN"
         }
         let n = config.activeSources.count
         return n == 0 ? "Источников нет" : "\(n) " + pluralize(n)

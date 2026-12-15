@@ -29,7 +29,7 @@ struct SplitTunnelView: View {
 
             if config.isUnsafeIncludeSetup {
                 Section {
-                    Label("Список пуст — включения без единого источника отправили бы весь трафик мимо VPN. Добавьте хотя бы один источник.",
+                    Label("Без источников весь трафик пойдёт мимо VPN. Добавьте хотя бы один.",
                           systemImage: "exclamationmark.triangle.fill")
                         .font(.caption)
                         .foregroundStyle(.red)

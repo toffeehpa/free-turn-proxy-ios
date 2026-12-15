@@ -15,7 +15,7 @@ enum AllowedIPsBuilder {
         var hint: String {
             switch self {
             case .fullInternet:    return "Весь трафик идёт через VPN"
-            case .withoutWhitelist: return "Белый список РФ (VK, банки и т.д.) — напрямую"
+            case .withoutWhitelist: return "Белый список РФ (VK, банки и т.д.) идёт напрямую"
             case .withoutVK:       return "Только подсети VK идут напрямую"
             }
         }
@@ -56,7 +56,7 @@ enum AllowedIPsBuilder {
         case empty
         var errorDescription: String? {
             switch self {
-            case .fetch: return "Не удалось загрузить список адресов — проверьте интернет"
+            case .fetch: return "Не удалось загрузить список адресов. Проверьте интернет"
             case .empty: return "Список адресов пуст или недоступен"
             }
         }
