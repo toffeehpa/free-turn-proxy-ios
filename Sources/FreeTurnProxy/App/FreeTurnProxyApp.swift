@@ -22,7 +22,9 @@ struct FreeTurnProxyApp: App {
         WindowGroup {
             MainTabView()
                 .onOpenURL { url in
-                    if url.scheme == FreeturnLink.scheme {
+                    if url.scheme == FreeturnLink.scheme, url.host == ShortcutRunner.callbackHost {
+                        ShortcutRunner.record(url)
+                    } else if url.scheme == FreeturnLink.scheme {
                         // freeturn://-ссылка (Telegram, Заметки, другое приложение).
                         ConfigStore.shared.receiveLink(url)
                     } else {

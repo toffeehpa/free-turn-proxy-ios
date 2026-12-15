@@ -40,9 +40,7 @@ enum UpdateChecker {
         if inLiveContainer {
             return URL(string: "livecontainer://livecontainer-launch?bundle-name=ui")!
         }
-        // Только unreserved из RFC 3986: alphanumerics включает и не-ASCII буквы.
-        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
-        let encoded = download.absoluteString.addingPercentEncoding(withAllowedCharacters: allowed) ?? download.absoluteString
+        let encoded = download.absoluteString.addingPercentEncoding(withAllowedCharacters: .urlUnreserved) ?? download.absoluteString
         return URL(string: "sidestore://install?url=\(encoded)")!
     }
 

@@ -27,6 +27,8 @@ final class ProxyManager: ObservableObject {
     // остаётся false/0, UI показывает только один статус, как раньше.
     @Published var localTunnelUp = false
     @Published var localTunnelHandshakeAgeSec: Int64 = 0
+    // Растёт хотя бы раз в 25 с keepalive, пока VPN-клиент жив.
+    @Published var localTunnelRxBytes: Int64 = 0
     // Внешняя половина WG-in-WG (план, фаза 2.6) — вход для зонда (2.5) и
     // для ступени 0 лестницы восстановления (nudge), которая чинит именно
     // эту половину.
@@ -308,6 +310,7 @@ final class ProxyManager: ObservableObject {
         }
         localTunnelUp = false
         localTunnelHandshakeAgeSec = 0
+        localTunnelRxBytes = 0
         remoteTunnelUp = false
         remoteTunnelHandshakeAgeSec = 0
         mobile.stop()
@@ -835,6 +838,7 @@ final class ProxyManager: ObservableObject {
                     self.ftunStatsInFlight = false
                     self.localTunnelUp = ftunSnap?.localUp ?? false
                     self.localTunnelHandshakeAgeSec = ftunSnap?.localHandshakeAgeSec ?? 0
+                    self.localTunnelRxBytes = ftunSnap?.localRxBytes ?? 0
                     self.remoteTunnelUp = ftunSnap?.remoteUp ?? false
                     self.remoteTunnelHandshakeAgeSec = ftunSnap?.remoteHandshakeAgeSec ?? 0
                     self.logChainTransition("локальный WG", up: self.localTunnelUp)

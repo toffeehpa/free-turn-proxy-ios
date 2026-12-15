@@ -16,4 +16,7 @@ enum DefaultsKeys {
     static let lastRunVersion = "lastRunVersion.v1"
     static let splitTunnelMeta = "splitTunnelMeta.v1"
     static let logsMinLevel = "logsMinLevel.v1"
+    static let developerMode = "developerMode.v1"
+    static let vpnShortcutName = "vpnShortcutName.v1"
+    static let lastShortcutResult = "lastShortcutResult.v1"
 }
